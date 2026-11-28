@@ -1,0 +1,64 @@
+
+[clear exit=0]
+dispatch-resolve:
+  status: clear
+  model: local-live-fixture   latency_ms: 9   tokens: 12/3
+  rule: rule_1 (A live clear rule)   confidence: 0.96
+  probabilities: rule_1=0.96 rule_2=0.02 default=0.02
+  note: rule matched
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  -> eligible (quota ranking off: home declares a single shared quota)
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
+
+[escalation exit=0]
+dispatch-resolve:
+  status: escalate
+  model: local-live-fixture   latency_ms: 10   tokens: 12/3
+  rule: rule_2 (A live escalation rule)   confidence: 0.96
+  probabilities: rule_1=0.02 rule_2=0.96 default=0.02
+  reason: rule requires the captain's explicit approval before dispatch
+  candidate: claude:sonnet  provider=claude  -> eligible (quota ranking off: home declares a single shared quota)
+
+[error exit=0]
+dispatch-resolve:
+  status: error
+  reason: http 000 after 10 ms
+dispatch-resolve: error (http 000 after 10 ms)
+
+[off exit=0]
+dispatch-resolve: off (TYPESAFE_API_KEY absent from the environment and /var/folders/rx/ccvqvvc1239_17nnckxnq4vr0000gn/T//fm-dispatch-live.AFIFNX/home/.env)
+
+[outside exit=0]
+dispatch-resolve:
+  status: clear
+  model: local-live-fixture   latency_ms: 13   tokens: 12/3
+  rule: rule_1 (A live clear rule)   confidence: 0.96
+  probabilities: rule_1=0.96 rule_2=0.02 default=0.02
+  note: rule matched
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  -> eligible (quota ranking off: home declares a single shared quota)
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
+
+[failed-save exit=0]
+dispatch-resolve:
+  status: clear
+  model: local-live-fixture   latency_ms: 9   tokens: 12/3
+  rule: rule_1 (A live clear rule)   confidence: 0.96
+  probabilities: rule_1=0.96 rule_2=0.02 default=0.02
+  note: rule matched
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  -> eligible (quota ranking off: home declares a single shared quota)
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
+dispatch-resolve: warning (could not save the answer to /private/var/folders/rx/ccvqvvc1239_17nnckxnq4vr0000gn/T/fm-dispatch-live.AFIFNX/home/data/savefail-live/dispatch-resolve.txt)
+
+[clear persisted record]
+dispatch-resolve-record:
+  task: clear-live
+  recorded_at: 2026-11-28T21:06:22Z
+  project: pager
+  rules: /var/folders/rx/ccvqvvc1239_17nnckxnq4vr0000gn/T//fm-dispatch-live.AFIFNX/home/config/crew-dispatch.json sha256=2dbe5aeb42b9434162fc9faf3808ecf50f69d6660c0ec426caa4043e981c554c
+dispatch-resolve:
+  status: clear
+  model: local-live-fixture   latency_ms: 9   tokens: 12/3
+  rule: rule_1 (A live clear rule)   confidence: 0.96
+  probabilities: rule_1=0.96 rule_2=0.02 default=0.02
+  note: rule matched
+  candidate: cursor:cursor-grok-4.6-medium  provider=cursor  -> eligible (quota ranking off: home declares a single shared quota)
+  profile: --harness 'cursor' --model 'cursor-grok-4.6-medium'
